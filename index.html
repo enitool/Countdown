@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EniTool is an upcoming e-commerce destination for hardware, tools, machinery, gadgets, devices, and IoT products."
+    />
+    <title>EniTool</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-label="EniTool hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+          <source src="./assets/Headervideo.f31b35a8331a4491b12b.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-shade"></div>
+        <a class="site-logo" href="#" aria-label="EniTool home">
+          <img src="./assets/EniTool.png" alt="EniTool" />
+        </a>
+        <div class="hero-content">
+          <div class="launch-timer" data-launch-date="2026-06-22T23:59:59+06:00">
+            <p>The website will be launching in</p>
+            <div class="timer-grid" aria-live="polite">
+              <div class="timer-unit">
+                <strong id="timer-days">20</strong>
+                <span>Days</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="timer-hours">00</strong>
+                <span>Hours</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="timer-minutes">00</strong>
+                <span>Minutes</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="timer-seconds">00</strong>
+                <span>Seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="search-pill" href="#categories">
+          <img src="./assets/Icon.6ab39f67a4146bb61d360d9974a5823d.svg" alt="" />
+          <span>Explore EniTool</span>
+        </a>
+      </section>
+
+      <section class="section categories" id="categories">
+        <div class="section-heading">
+          <h2>Categories</h2>
+          <p>
+            EniTool will bring essential industrial and tech products into one streamlined
+            marketplace, from everyday hardware to advanced connected devices.
+          </p>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <video autoplay muted loop playsinline>
+              <source src="./assets/cardvideo1.b78645fda63acc4bf351.mp4" type="video/mp4" />
+            </video>
+            <div>
+              <h3>Hardware & Tools</h3>
+            </div>
+          </article>
+          <article class="category-card">
+            <video autoplay muted loop playsinline>
+              <source src="./assets/cardvideo2.9be2d42e7cd327fd10a8.mp4" type="video/mp4" />
+            </video>
+            <div>
+              <h3>Machinery & Equipment</h3>
+            </div>
+          </article>
+          <article class="category-card">
+            <video autoplay muted loop playsinline>
+              <source src="./assets/cardvideo3.49ae60448d7c0aec2779.mp4" type="video/mp4" />
+            </video>
+            <div>
+              <h3>Gadgets & IoT Devices</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="About">
+        <div class="about-card">
+          <div>
+            <h2>About EniTool</h2>
+            <p align="justify">
+              EniTool is being built as a modern e-commerce platform for hardware, tools,
+              machinery, gadgets, devices, IoT products, and practical technology essentials. Our
+              goal is to make sourcing reliable products simpler, faster, and more organized for
+              builders, technicians, businesses, and everyday buyers.
+            </p>
+            <a class="whitepaper" href="#categories">
+              View categories
+            </a>
+          </div>
+          <img class="brand-logo" src="./assets/EniTool.png" alt="EniTool" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="social-footer" aria-label="Social links">
+  <a href="https://www.facebook.com/theenitool" target="_blank" rel="noreferrer" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+  <a href="https://wa.me/+8801339939325" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <a href="https://maps.app.goo.gl/BinPiuVYTSNcqvup9" target="_blank" rel="noreferrer" aria-label="Location">
+    <i class="fa-solid fa-location-dot"></i>
+  </a>
+</footer>
+    <script>
+      const timer = document.querySelector(".launch-timer");
+      const launchDate = new Date(timer.dataset.launchDate).getTime();
+      const parts = {
+        days: document.getElementById("timer-days"),
+        hours: document.getElementById("timer-hours"),
+        minutes: document.getElementById("timer-minutes"),
+        seconds: document.getElementById("timer-seconds")
+      };
+
+      function updateTimer() {
+        const distance = Math.max(launchDate - Date.now(), 0);
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance % 86400000) / 3600000);
+        const minutes = Math.floor((distance % 3600000) / 60000);
+        const seconds = Math.floor((distance % 60000) / 1000);
+
+        parts.days.textContent = String(days).padStart(2, "0");
+        parts.hours.textContent = String(hours).padStart(2, "0");
+        parts.minutes.textContent = String(minutes).padStart(2, "0");
+        parts.seconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    </script>
+  </body>
+</html>
